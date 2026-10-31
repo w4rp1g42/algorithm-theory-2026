@@ -1,0 +1,9 @@
+*.toc
+*.xdv
+*.out
+*.log
+*.fls
+*.aux
+*.fdb*
+*.pdf
+*.synctex*

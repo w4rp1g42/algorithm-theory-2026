@@ -1,0 +1,50 @@
+\usepackage{fontspec}
+\usepackage{polyglossia}
+\setdefaultlanguage{russian}
+\setotherlanguage{english}
+
+\setmainfont{Liberation Serif}
+\setsansfont{Liberation Sans}
+\setmonofont{Liberation Mono}
+
+\usepackage{amsmath, amssymb, amsthm}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{xparse}
+\usepackage{amsmath, amssymb}
+\usepackage{hyperref}
+\usepackage{xparse}
+
+% --- КОМПАКТНЫЕ ОТСТУПЫ ДЛЯ КОНСПЕКТА ---
+\usepackage[margin=20mm]{geometry} % Поля со всех сторон по 2 см (можно уменьшить до 15mm)
+
+% --- НАСТРОЙКА ОПРЕДЕЛЕНИЙ ---
+\theoremstyle{definition}
+\newtheorem{defninternal}{}
+\NewDocumentEnvironment{definition}{o}{
+  \IfNoValueTF{#1}{
+    \begin{defninternal}
+    \addcontentsline{toc}{subsection}{\protect\numberline{\thedefninternal}Без названия}
+  }{
+    \begin{defninternal}[#1]
+    \addcontentsline{toc}{subsection}{\protect\numberline{\thedefninternal}#1}
+  }
+}{
+  \end{defninternal}
+}
+
+% --- НАСТРОЙКА ТЕОРЕМ ---
+\theoremstyle{plain}
+\newtheorem{thminternal}{Теорема}
+
+\NewDocumentEnvironment{theorem}{o}{
+  \IfNoValueTF{#1}{
+    \begin{thminternal}
+    \addcontentsline{toc}{subsection}{\protect\numberline{\thethminternal}Без названия}
+  }{
+    \begin{thminternal}[#1]
+    \addcontentsline{toc}{subsection}{\protect\numberline{\thethminternal}#1}
+  }
+}{
+  \end{thminternal}
+}
