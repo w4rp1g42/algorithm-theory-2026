@@ -29,6 +29,9 @@ jobs:
           latexmk_use_xelatex: true
           extra_system_packages: "fontconfig font-liberation"
 
+      - name: Fix ownership of build artifacts
+        run: sudo chown -R "$(id -u):$(id -g)" build/
+
       - name: Prepare public directory
         run: |
           mkdir -p public
