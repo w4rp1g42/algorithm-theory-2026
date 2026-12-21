@@ -1,0 +1,73 @@
+name: Compile
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: true
+
+on:
+  push:
+    branches: main
+  pull_request:
+    branches: main
+
+jobs:
+  make-pdf:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      id-token: write
+      attestations: write
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Compile LaTeX (XeLaTeX)
+        uses: xu-cheng/latex-action@v4
+        with:
+          root_file: main.tex
+          texlive_version: 2025
+          latexmk_use_xelatex: true
+          extra_system_packages: "fontconfig fonts-liberation"
+
+      - name: Prepare public directory
+        run: |
+          mkdir -p public
+          PDF="$(find . -maxdepth 2 -name main.pdf -print -quit)"
+          if [ -z "$PDF" ]; then
+            echo "ERROR: main.pdf not produced by build" >&2
+            exit 1
+          fi
+          echo "PDF found at: $PDF"
+          mv "$PDF" public/
+
+      - uses: actions/upload-artifact@v4
+        id: upload
+        with:
+          name: main.pdf
+          path: public/main.pdf
+
+      - uses: actions/attest-build-provenance@v3
+        with:
+          subject-name: main.pdf
+          subject-digest: sha256:${{ steps.upload.outputs.artifact-digest }}
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: public/
+
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    if: github.ref == 'refs/heads/main'
+    needs: make-pdf
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

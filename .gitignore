@@ -1,9 +1,21 @@
-*.toc
-*.xdv
-*.out
-*.log
-*.fls
+# Local build output
+build/
+
+# LaTeX intermediates (defensive: in case anything is built in-tree)
 *.aux
-*.fdb*
-*.pdf
-*.synctex*
+*.log
+*.out
+*.toc
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.xdv
+*.bbl
+*.blg
+*.run.xml
+
+# Editors / OS
+.vscode/
+.idea/
+*.swp
+.DS_Store
