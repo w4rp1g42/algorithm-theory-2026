@@ -27,7 +27,7 @@ jobs:
           root_file: main.tex
           texlive_version: 2025
           latexmk_use_xelatex: true
-          extra_system_packages: "fontconfig fonts-liberation"
+          extra_system_packages: "fontconfig font-liberation"
 
       - name: Prepare public directory
         run: |
