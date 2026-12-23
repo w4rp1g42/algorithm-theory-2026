@@ -57,3 +57,37 @@
 }{
   \par\vspace{0.8em}
 }
+
+% --- ПРОСТЫЕ ВОПРОСЫ ---
+\newcounter{simpleqinternal}
+\NewDocumentEnvironment{simplequestion}{o}{%
+  \refstepcounter{simpleqinternal}%
+  \par\vspace{0.8em}\noindent
+  \IfNoValueTF{#1}{%
+    \textbf{Простой вопрос \thesimpleqinternal.}\\
+    \addcontentsline{toc}{subsection}{\protect\numberline{\thesimpleqinternal}Без названия}%
+  }{%
+    \textbf{Простой вопрос \thesimpleqinternal. #1}\\
+    \addcontentsline{toc}{subsection}{\protect\numberline{\thesimpleqinternal}#1}%
+  }%
+  \ignorespaces
+}{%
+  \par\vspace{0.8em}%
+}
+
+% --- СЛОЖНЫЕ ВОПРОСЫ ---
+\newcounter{complexqinternal}
+\NewDocumentEnvironment{complexquestion}{o}{%
+  \refstepcounter{complexqinternal}%
+  \par\vspace{0.8em}\noindent
+  \IfNoValueTF{#1}{%
+    \textbf{Сложный вопрос \thecomplexqinternal.}\\
+    \addcontentsline{toc}{subsection}{\protect\numberline{\thecomplexqinternal}Без названия}%
+  }{%
+    \textbf{Сложный вопрос \thecomplexqinternal. #1}\\
+    \addcontentsline{toc}{subsection}{\protect\numberline{\thecomplexqinternal}#1}%
+  }%
+  \ignorespaces
+}{%
+  \par\vspace{0.8em}%
+}
